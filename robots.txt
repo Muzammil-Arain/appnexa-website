@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://appnexa-website.web.app/sitemap.xml

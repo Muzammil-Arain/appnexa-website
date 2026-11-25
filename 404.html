@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — APPNEXA</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <style>
+    .error-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .error-page__code {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 16vw, 8rem);
+      font-weight: 800;
+      line-height: 1;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0 0 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="error-page">
+    <div class="hero__glow hero__glow--violet" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--cyan" aria-hidden="true"></div>
+    <div>
+      <p class="error-page__code">404</p>
+      <h1>Page not found</h1>
+      <p>The page you’re looking for doesn’t exist or has moved.</p>
+      <p style="margin-top: 1.5rem;">
+        <a class="btn btn--primary" href="/">Back to APPNEXA home</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>
