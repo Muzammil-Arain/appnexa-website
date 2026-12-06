@@ -27,13 +27,13 @@
   function initHeroGsap() {
     if (prefersReduced || !window.gsap) return;
 
-    const tl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
+    const tl = window.gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform' } });
     tl.from('.hero__eyebrow', { y: 20, opacity: 0, duration: 0.55 })
       .from('.hero__title', { y: 36, opacity: 0, duration: 0.7 }, '-=0.25')
       .from('.hero__desc', { y: 24, opacity: 0, duration: 0.55 }, '-=0.35')
       .from('.hero__actions .btn', { y: 18, opacity: 0, duration: 0.45, stagger: 0.08 }, '-=0.25')
       .from('.hero__visual', { x: 40, opacity: 0, duration: 0.8 }, '-=0.55')
-      .from('.hero-card', { y: 30, opacity: 0, duration: 0.5, stagger: 0.1 }, '-=0.4');
+      .from('.hero-card', { y: 30, opacity: 0, duration: 0.5, stagger: 0.1, clearProps: 'all' }, '-=0.4');
   }
 
   function initProcessGsap() {

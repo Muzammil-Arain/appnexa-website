@@ -8,3 +8,7 @@ node_modules/
 .idea/
 .vscode/
 *.local
+.env
+.env.local
+.env.*.local
+js/emailjs.local.js

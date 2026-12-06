@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="APPNEXA">
+  <defs>
+    <linearGradient id="an-grad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#111827"/>
+  <path fill="url(#an-grad)" d="M32 10L50 50H42.2L38.4 40.2H25.6L21.8 50H14L32 10ZM28.2 33.5H35.8L32 23.8L28.2 33.5Z"/>
+  <circle cx="48.5" cy="15.5" r="3.2" fill="#22D3EE"/>
+</svg>

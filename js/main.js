@@ -3,37 +3,22 @@
   const header = document.getElementById('site-header');
   const navToggle = document.getElementById('nav-toggle');
   const navMenu = document.getElementById('nav-menu');
+  const navOverlay = document.getElementById('nav-overlay');
   const navLinks = document.querySelectorAll('.nav-link');
   const backToTop = document.getElementById('back-to-top');
   const yearEl = document.getElementById('copyright-year');
   const sections = document.querySelectorAll('main section[id]');
 
-  const PROJECTS = {
-    alpha: {
-      title: 'Project Alpha',
-      description:
-        'Demo placeholder for a marketplace-style mobile application. Replace this with a real project name, summary, and screenshots.',
-      technologies: 'React Native, Firebase',
-      platform: 'Android & iOS',
-      details: 'Intended for product discovery, listings, and checkout flows. Demo content only.',
-    },
-    beacon: {
-      title: 'Project Beacon',
-      description:
-        'Demo placeholder for a service booking application. Use this card structure for a real case study later.',
-      technologies: 'Android, REST APIs',
-      platform: 'Android',
-      details: 'Covers scheduling, notifications, and provider profiles. Demo content only.',
-    },
-    cascade: {
-      title: 'Project Cascade',
-      description:
-        'Demo placeholder for a productivity application with payments and push notifications.',
-      technologies: 'iOS, Stripe, Push Notifications',
-      platform: 'iOS',
-      details: 'Illustrates portfolio modal fields for stack and platform. Demo content only.',
-    },
-  };
+  const NAV_BREAKPOINT = 960;
+
+  /** Build a WhatsApp deep link from central config. */
+  function buildWhatsAppUrl(customMessage) {
+    const base = config.whatsapp || `https://wa.me/${config.whatsappNumber || '923100012746'}`;
+    const message = customMessage || config.whatsappMessage || '';
+    if (!message) return base;
+    const sep = base.includes('?') ? '&' : '?';
+    return `${base}${sep}text=${encodeURIComponent(message)}`;
+  }
 
   function initIcons() {
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
@@ -47,23 +32,46 @@
 
   function applyContactLinks() {
     const email = config.email || 'hello@example.com';
-    const whatsapp = config.whatsapp || 'https://wa.me/0000000000';
-    const message = encodeURIComponent(config.whatsappMessage || '');
-    const waHref = message ? `${whatsapp}${whatsapp.includes('?') ? '&' : '?'}text=${message}` : whatsapp;
+    const defaultWa = buildWhatsAppUrl();
+    const phone = config.phoneDisplay || '';
 
     const pairs = [
       ['contact-email-link', `mailto:${email}`, email],
       ['footer-email', `mailto:${email}`, email],
-      ['contact-whatsapp-link', waHref],
-      ['footer-whatsapp', waHref],
-      ['whatsapp-float', waHref],
+      ['contact-whatsapp-link', defaultWa],
+      ['footer-whatsapp', defaultWa],
+      ['whatsapp-float', defaultWa],
+      ['hero-whatsapp-cta', defaultWa],
+      ['contact-whatsapp-cta', defaultWa],
     ];
 
     pairs.forEach(([id, href, text]) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.setAttribute('href', href);
-      if (text) el.textContent = text;
+      if (text && el.dataset.keepLabel !== 'true') el.textContent = text;
+    });
+
+    const phoneEls = document.querySelectorAll('[data-phone-display]');
+    phoneEls.forEach((el) => {
+      if (phone) el.textContent = phone;
+    });
+
+    // Package / data-whatsapp-message buttons
+    document.querySelectorAll('[data-whatsapp-package]').forEach((el) => {
+      const key = el.getAttribute('data-whatsapp-package');
+      const pkg = (config.packages && config.packages[key]) || null;
+      const msg = pkg ? pkg.message : config.whatsappMessage;
+      el.setAttribute('href', buildWhatsAppUrl(msg));
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener noreferrer');
+    });
+
+    document.querySelectorAll('[data-whatsapp-message]').forEach((el) => {
+      const msg = el.getAttribute('data-whatsapp-message');
+      el.setAttribute('href', buildWhatsAppUrl(msg));
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener noreferrer');
     });
   }
 
@@ -83,7 +91,7 @@
     container.innerHTML = '';
     Object.entries(icons).forEach(([key, icon]) => {
       const href = social[key];
-      if (!href) return;
+      if (!href || href === '#') return;
       const a = document.createElement('a');
       a.href = href;
       a.setAttribute('aria-label', key);
@@ -96,19 +104,37 @@
     });
   }
 
+  function isNavOpen() {
+    return Boolean(navMenu && navMenu.classList.contains('is-open'));
+  }
+
   function closeNav() {
     if (!navMenu || !navToggle) return;
     navMenu.classList.remove('is-open');
+    if (navOverlay) {
+      navOverlay.classList.remove('is-open');
+      navOverlay.setAttribute('aria-hidden', 'true');
+    }
     navToggle.setAttribute('aria-expanded', 'false');
     navToggle.setAttribute('aria-label', 'Open menu');
     document.body.classList.remove('nav-open');
   }
 
+  function openNav() {
+    if (!navMenu || !navToggle) return;
+    navMenu.classList.add('is-open');
+    if (navOverlay) {
+      navOverlay.classList.add('is-open');
+      navOverlay.setAttribute('aria-hidden', 'false');
+    }
+    navToggle.setAttribute('aria-expanded', 'true');
+    navToggle.setAttribute('aria-label', 'Close menu');
+    document.body.classList.add('nav-open');
+  }
+
   function toggleNav() {
-    const open = navMenu.classList.toggle('is-open');
-    navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    document.body.classList.toggle('nav-open', open);
+    if (isNavOpen()) closeNav();
+    else openNav();
   }
 
   function onScroll() {
@@ -122,8 +148,15 @@
       if (y >= top) current = section.id;
     });
 
+    // Map sections without nav entries to nearest related link
+    const sectionAlias = {
+      'why-us': 'about',
+      process: 'services',
+    };
+    const activeSection = sectionAlias[current] || current;
+
     navLinks.forEach((link) => {
-      const match = link.getAttribute('data-section') === current;
+      const match = link.getAttribute('data-section') === activeSection;
       link.classList.toggle('active', match);
     });
   }
@@ -136,46 +169,22 @@
         const target = document.querySelector(id);
         if (!target) return;
         event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         closeNav();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
   }
 
-  function openModal(projectKey) {
-    const data = PROJECTS[projectKey];
-    const modal = document.getElementById('portfolio-modal');
-    if (!data || !modal) return;
+  function initNavChrome() {
+    if (navToggle) navToggle.addEventListener('click', toggleNav);
+    if (navOverlay) navOverlay.addEventListener('click', closeNav);
 
-    document.getElementById('modal-title').textContent = data.title;
-    document.getElementById('modal-desc').textContent = data.description;
-    const meta = document.getElementById('modal-meta');
-    meta.innerHTML = `
-      <li><strong>Technologies:</strong> ${data.technologies}</li>
-      <li><strong>Platform:</strong> ${data.platform}</li>
-      <li><strong>Details:</strong> ${data.details}</li>
-    `;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    initIcons();
-  }
-
-  function closeModal() {
-    const modal = document.getElementById('portfolio-modal');
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.style.overflow = '';
-  }
-
-  function initPortfolio() {
-    document.querySelectorAll('.portfolio-open').forEach((btn) => {
-      btn.addEventListener('click', () => openModal(btn.dataset.project));
-    });
-    document.querySelectorAll('[data-close-modal]').forEach((el) => {
-      el.addEventListener('click', closeModal);
-    });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape' && isNavOpen()) closeNav();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > NAV_BREAKPOINT) closeNav();
     });
   }
 
@@ -186,10 +195,9 @@
     renderSocial('footer-social');
     initIcons();
     initSmoothAnchors();
-    initPortfolio();
+    initNavChrome();
     onScroll();
 
-    if (navToggle) navToggle.addEventListener('click', toggleNav);
     if (backToTop) {
       backToTop.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -197,8 +205,8 @@
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 860) closeNav();
-    });
   });
+
+  // Expose helper for debugging / future use
+  window.APPNEXA = { buildWhatsAppUrl, closeNav };
 })();

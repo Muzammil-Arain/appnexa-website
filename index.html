@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>APPNEXA — Mobile App Development Studio</title>
   <meta name="description" content="APPNEXA is a mobile app development studio building innovative, scalable Android and iOS applications. Turning ideas into digital experiences." />
-  <meta name="keywords" content="mobile app development, Android, iOS, React Native, Firebase, APPNEXA" />
+  <meta name="keywords" content="mobile app development, Android, iOS, React Native, Firebase, APPNEXA, Pakistan" />
   <meta name="author" content="APPNEXA" />
   <meta name="theme-color" content="#111827" />
   <link rel="canonical" href="https://appnexa-website.web.app/" />
@@ -16,18 +16,19 @@
   <meta property="og:title" content="APPNEXA — Mobile App Development Studio" />
   <meta property="og:description" content="We build innovative, high-performance mobile applications that help businesses transform ideas into powerful digital products." />
   <meta property="og:url" content="https://appnexa-website.web.app/" />
-  <meta property="og:image" content="https://appnexa-website.web.app/assets/images/og-cover.jpg" />
+  <meta property="og:image" content="https://appnexa-website.web.app/assets/images/logo.png" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="APPNEXA — Mobile App Development Studio" />
   <meta name="twitter:description" content="Turning Ideas Into Digital Experiences. Android, iOS & React Native development." />
-  <meta name="twitter:image" content="https://appnexa-website.web.app/assets/images/og-cover.jpg" />
+  <meta name="twitter:image" content="https://appnexa-website.web.app/assets/images/logo.png" />
 
   <!-- Favicons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="64x64" href="favicon/favicon-64.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+  <link rel="icon" href="favicon/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32.png?v=20261129b" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon/android-chrome-192.png?v=20261129b" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v=20261129b" />
   <link rel="manifest" href="favicon/site.webmanifest" />
 
   <!-- Fonts -->
@@ -35,9 +36,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
-  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261129b" />
+  <link rel="stylesheet" href="css/responsive.css?v=20261129b" />
+  <link rel="stylesheet" href="css/animations.css?v=20261129b" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +47,7 @@
   <header class="site-header" id="site-header">
     <nav class="navbar" aria-label="Primary">
       <a class="brand" href="#home" aria-label="APPNEXA home">
-        <img src="assets/images/logo-nav.png" alt="" width="40" height="40" class="brand__logo" />
+        <img src="assets/images/logo.png?v=20261129b" alt="APPNEXA" width="40" height="40" class="brand__logo" />
         <span class="brand__name">APP<span>NEXA</span></span>
       </a>
 
@@ -56,16 +57,17 @@
         <span class="nav-toggle__bar"></span>
       </button>
 
+      <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
       <div class="nav-menu" id="nav-menu">
         <ul class="nav-list">
           <li><a class="nav-link active" href="#home" data-section="home">Home</a></li>
           <li><a class="nav-link" href="#about" data-section="about">About</a></li>
           <li><a class="nav-link" href="#services" data-section="services">Services</a></li>
-          <li><a class="nav-link" href="#technologies" data-section="technologies">Technologies</a></li>
-          <li><a class="nav-link" href="#portfolio" data-section="portfolio">Portfolio</a></li>
+          <li><a class="nav-link" href="#pricing" data-section="pricing">Pricing</a></li>
           <li><a class="nav-link" href="#contact" data-section="contact">Contact</a></li>
         </ul>
-        <a class="btn btn--glow nav-cta" href="#contact">Get a Quote</a>
+        <a class="btn btn--glow nav-cta" href="#pricing">Get a Quote</a>
       </div>
     </nav>
   </header>
@@ -81,7 +83,7 @@
 
       <div class="container hero__grid-layout">
         <div class="hero__content">
-          <p class="hero__eyebrow reveal" data-reveal>Mobile App Development Studio</p>
+          <p class="hero__eyebrow">Mobile App Development Studio</p>
           <h1 id="hero-heading" class="hero__title">
             Turning Ideas Into
             <span class="text-gradient">Digital Experiences.</span>
@@ -91,21 +93,76 @@
             transform their ideas into powerful digital products.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#contact">Let’s Discuss Your Project</a>
-            <a class="btn btn--ghost" href="#services">Explore Our Services</a>
+            <a class="btn btn--primary" id="hero-whatsapp-cta" data-keep-label="true" href="https://wa.me/923100012746" target="_blank" rel="noopener noreferrer">Let’s Discuss Your Project</a>
+            <a class="btn btn--ghost" href="#pricing">View Packages</a>
           </div>
         </div>
 
         <div class="hero__visual" aria-hidden="true">
+          <!-- Back phone: dashboard UI mock -->
           <div class="phone phone--back">
-            <div class="phone__screen phone__screen--alt">
-              <span class="phone__tagline">Build. Innovate. Grow.</span>
+            <div class="phone__bezel">
+              <div class="phone__notch"></div>
+              <div class="phone__screen phone-ui phone-ui--dash">
+                <div class="phone-ui__status">
+                  <span>9:41</span>
+                  <span class="phone-ui__dots"></span>
+                </div>
+                <div class="phone-ui__header">
+                  <span class="phone-ui__hello">Good morning</span>
+                  <strong>Dashboard</strong>
+                </div>
+                <div class="phone-ui__stat-row">
+                  <div class="phone-ui__stat">
+                    <span>Users</span>
+                    <strong>1.2k</strong>
+                  </div>
+                  <div class="phone-ui__stat phone-ui__stat--cyan">
+                    <span>Orders</span>
+                    <strong>348</strong>
+                  </div>
+                </div>
+                <div class="phone-ui__chart">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="phone-ui__list">
+                  <div class="phone-ui__row"><span></span><span></span></div>
+                  <div class="phone-ui__row"><span></span><span></span></div>
+                  <div class="phone-ui__row"><span></span><span></span></div>
+                </div>
+              </div>
             </div>
           </div>
+
+          <!-- Front phone: home / brand UI mock -->
           <div class="phone phone--front">
-            <div class="phone__screen">
-              <img src="assets/images/logo-nav.png" alt="" width="72" height="72" />
-              <span class="phone__brand">APPNEXA</span>
+            <div class="phone__bezel">
+              <div class="phone__notch"></div>
+              <div class="phone__screen phone-ui phone-ui--home">
+                <div class="phone-ui__status">
+                  <span>9:41</span>
+                  <span class="phone-ui__dots"></span>
+                </div>
+                <div class="phone-ui__brand">
+                  <img src="assets/images/logo.png?v=20261129b" alt="" width="48" height="48" />
+                  <strong>APPNEXA</strong>
+                  <span>Build. Innovate. Grow.</span>
+                </div>
+                <div class="phone-ui__cards">
+                  <div class="phone-ui__mini">
+                    <i data-lucide="smartphone"></i>
+                    <span>Apps</span>
+                  </div>
+                  <div class="phone-ui__mini phone-ui__mini--cyan">
+                    <i data-lucide="zap"></i>
+                    <span>Fast</span>
+                  </div>
+                </div>
+                <div class="phone-ui__cta-bar">Get Started</div>
+                <div class="phone-ui__nav">
+                  <span class="is-active"></span><span></span><span></span><span></span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -145,9 +202,8 @@
         <div class="about-grid">
           <div class="about-copy reveal" data-reveal>
             <p>
-              With <strong>5+ years</strong> of mobile application development experience, we help
-              founders and businesses turn product ideas into polished digital experiences—from
-              discovery through launch and ongoing support.
+              We help founders and businesses turn product ideas into polished digital
+              experiences—from discovery through launch and ongoing support.
             </p>
             <p>
               Our work spans native Android and iOS, cross-platform React Native, Firebase backends,
@@ -162,11 +218,6 @@
           </div>
           <aside class="about-panel glass-card reveal" data-reveal>
             <h3>What we bring</h3>
-            <div class="about-stat">
-              <span class="about-stat__value">5+</span>
-              <span class="about-stat__label">Years of mobile development experience</span>
-            </div>
-            <div class="about-divider"></div>
             <p>
               Quality-focused engineering, clear communication, and applications designed for real users—
               not just demos.
@@ -258,70 +309,6 @@
       </div>
     </section>
 
-    <!-- ========== PORTFOLIO ========== -->
-    <section class="section section--alt" id="portfolio" aria-labelledby="portfolio-heading">
-      <div class="container">
-        <header class="section-header reveal" data-reveal>
-          <p class="section-eyebrow">Portfolio</p>
-          <h2 id="portfolio-heading">Selected work showcase</h2>
-          <p class="section-lead">
-            The projects below are <strong>editable demo placeholders</strong> for layout and content structure.
-            They are not real client work. Replace them with your actual apps and screenshots when ready.
-          </p>
-        </header>
-
-        <div class="portfolio-grid">
-          <article class="portfolio-card glass-card reveal" data-reveal>
-            <div class="portfolio-card__media">
-              <img src="assets/images/portfolio/demo-1.svg" alt="Demo placeholder screenshot for Project Alpha" loading="lazy" width="640" height="400" />
-              <span class="portfolio-badge">Demo Placeholder</span>
-            </div>
-            <div class="portfolio-card__body">
-              <h3>Project Alpha</h3>
-              <p>Sample marketplace-style mobile app concept used to demonstrate portfolio card layout.</p>
-              <div class="portfolio-meta">
-                <span><i data-lucide="layers"></i> React Native, Firebase</span>
-                <span><i data-lucide="monitor-smartphone"></i> Android &amp; iOS</span>
-              </div>
-              <button type="button" class="btn btn--ghost btn--sm portfolio-open" data-project="alpha">View details</button>
-            </div>
-          </article>
-
-          <article class="portfolio-card glass-card reveal" data-reveal>
-            <div class="portfolio-card__media">
-              <img src="assets/images/portfolio/demo-2.svg" alt="Demo placeholder screenshot for Project Beacon" loading="lazy" width="640" height="400" />
-              <span class="portfolio-badge">Demo Placeholder</span>
-            </div>
-            <div class="portfolio-card__body">
-              <h3>Project Beacon</h3>
-              <p>Sample service booking app concept showcasing multi-screen portfolio presentation.</p>
-              <div class="portfolio-meta">
-                <span><i data-lucide="layers"></i> Android, REST APIs</span>
-                <span><i data-lucide="monitor-smartphone"></i> Android</span>
-              </div>
-              <button type="button" class="btn btn--ghost btn--sm portfolio-open" data-project="beacon">View details</button>
-            </div>
-          </article>
-
-          <article class="portfolio-card glass-card reveal" data-reveal>
-            <div class="portfolio-card__media">
-              <img src="assets/images/portfolio/demo-3.svg" alt="Demo placeholder screenshot for Project Cascade" loading="lazy" width="640" height="400" />
-              <span class="portfolio-badge">Demo Placeholder</span>
-            </div>
-            <div class="portfolio-card__body">
-              <h3>Project Cascade</h3>
-              <p>Sample productivity app concept for illustrating tech tags and project detail modals.</p>
-              <div class="portfolio-meta">
-                <span><i data-lucide="layers"></i> iOS, Stripe, Push</span>
-                <span><i data-lucide="monitor-smartphone"></i> iOS</span>
-              </div>
-              <button type="button" class="btn btn--ghost btn--sm portfolio-open" data-project="cascade">View details</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ========== WHY CHOOSE US ========== -->
     <section class="section" id="why-us" aria-labelledby="why-heading">
       <div class="container">
@@ -334,11 +321,6 @@
         </header>
 
         <div class="why-grid">
-          <article class="why-card glass-card reveal" data-reveal>
-            <i data-lucide="award"></i>
-            <h3>5+ Years of Experience</h3>
-            <p>Seasoned mobile development across Android, iOS, and cross-platform delivery.</p>
-          </article>
           <article class="why-card glass-card reveal" data-reveal>
             <i data-lucide="sparkles"></i>
             <h3>Quality-Focused Development</h3>
@@ -424,24 +406,119 @@
       </div>
     </section>
 
+    <!-- ========== PRICING ========== -->
+    <section class="section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <header class="section-header reveal" data-reveal>
+          <p class="section-eyebrow">Pricing</p>
+          <h2 id="pricing-heading">Affordable App Development Packages</h2>
+          <p class="section-lead">
+            Choose the right package for your business and turn your app idea into reality with APPNEXA.
+          </p>
+        </header>
+
+        <div class="pricing-grid">
+          <article class="pricing-card glass-card reveal" data-reveal>
+            <p class="pricing-card__tier">Basic</p>
+            <h3 class="pricing-card__price">Rs. 15,000</h3>
+            <p class="pricing-card__desc">
+              Perfect for individuals, small businesses and startups looking for a simple mobile application or MVP.
+            </p>
+            <ul class="pricing-features">
+              <li><i data-lucide="check"></i> Up to 4 Screens</li>
+              <li><i data-lucide="check"></i> Basic Modern UI Design</li>
+              <li><i data-lucide="check"></i> React Native Development</li>
+              <li><i data-lucide="check"></i> Navigation Setup</li>
+              <li><i data-lucide="check"></i> Basic App Functionality</li>
+              <li><i data-lucide="check"></i> Local Data Storage</li>
+              <li><i data-lucide="check"></i> Basic Testing</li>
+              <li><i data-lucide="check"></i> Android APK Delivery</li>
+            </ul>
+            <p class="pricing-card__delivery"><i data-lucide="clock"></i> Estimated Delivery: 7–10 Working Days</p>
+            <a class="btn btn--ghost btn--block" data-whatsapp-package="basic" href="https://wa.me/923100012746">Choose Package</a>
+          </article>
+
+          <article class="pricing-card pricing-card--popular glass-card reveal" data-reveal>
+            <span class="pricing-card__badge">Most Popular</span>
+            <p class="pricing-card__tier">Business</p>
+            <h3 class="pricing-card__price">Rs. 40,000</h3>
+            <p class="pricing-card__desc">
+              Ideal for growing businesses that need a functional mobile application with backend integration.
+            </p>
+            <ul class="pricing-features">
+              <li><i data-lucide="check"></i> Up to 7 Screens</li>
+              <li><i data-lucide="check"></i> Custom UI Implementation</li>
+              <li><i data-lucide="check"></i> React Native Development</li>
+              <li><i data-lucide="check"></i> Firebase Authentication</li>
+              <li><i data-lucide="check"></i> Firebase Firestore Integration</li>
+              <li><i data-lucide="check"></i> Basic REST API Integration</li>
+              <li><i data-lucide="check"></i> User Profile Management</li>
+              <li><i data-lucide="check"></i> Basic Push Notifications</li>
+              <li><i data-lucide="check"></i> Android APK / AAB Delivery</li>
+              <li><i data-lucide="check"></i> Testing and Bug Fixing</li>
+            </ul>
+            <p class="pricing-card__delivery"><i data-lucide="clock"></i> Estimated Delivery: 2–3 Weeks</p>
+            <a class="btn btn--primary btn--block" data-whatsapp-package="business" href="https://wa.me/923100012746">Choose Package</a>
+          </article>
+
+          <article class="pricing-card pricing-card--premium glass-card reveal" data-reveal>
+            <span class="pricing-card__badge pricing-card__badge--premium">Premium</span>
+            <p class="pricing-card__tier">Professional</p>
+            <h3 class="pricing-card__price">Rs. 75,000</h3>
+            <p class="pricing-card__desc">
+              Designed for businesses that need advanced functionality and a more feature-rich mobile application.
+            </p>
+            <ul class="pricing-features">
+              <li><i data-lucide="check"></i> Up to 12 Screens</li>
+              <li><i data-lucide="check"></i> Premium UI Implementation</li>
+              <li><i data-lucide="check"></i> React Native Development</li>
+              <li><i data-lucide="check"></i> Firebase Authentication</li>
+              <li><i data-lucide="check"></i> Firestore / Realtime Database</li>
+              <li><i data-lucide="check"></i> REST API Integration</li>
+              <li><i data-lucide="check"></i> User Profile and Dashboard</li>
+              <li><i data-lucide="check"></i> Push Notifications</li>
+              <li><i data-lucide="check"></i> One Basic Payment Gateway Integration</li>
+              <li><i data-lucide="check"></i> One Third-Party SDK Integration</li>
+              <li><i data-lucide="check"></i> Android &amp; iOS Build Delivery</li>
+              <li><i data-lucide="check"></i> Testing and Performance Optimization</li>
+            </ul>
+            <p class="pricing-card__delivery"><i data-lucide="clock"></i> Estimated Delivery: 4–6 Weeks</p>
+            <a class="btn btn--glow btn--block" data-whatsapp-package="professional" href="https://wa.me/923100012746">Choose Package</a>
+          </article>
+        </div>
+
+        <p class="pricing-note reveal" data-reveal>
+          Additional requirements, hosting charges, third-party services, and developer account fees
+          (Google Play / Apple Developer) are separate unless agreed otherwise.
+        </p>
+      </div>
+    </section>
+
     <!-- ========== CONTACT ========== -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
+    <section class="section section--alt" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-layout">
         <header class="section-header section-header--left reveal" data-reveal>
           <p class="section-eyebrow">Contact</p>
           <h2 id="contact-heading">Let’s discuss your project</h2>
           <p class="section-lead">
-            Share a few details and we’ll open a prefilled email so you can send your inquiry
-            directly from your mail app. No fake form submissions.
+            Chat with us on WhatsApp for the fastest response, or send an inquiry through the form.
           </p>
+          <a class="btn btn--primary contact-wa-cta" id="contact-whatsapp-cta" data-keep-label="true" href="https://wa.me/923100012746" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="message-circle"></i>
+            Chat on WhatsApp
+          </a>
           <ul class="contact-details" id="contact-details">
             <li>
+              <i data-lucide="phone"></i>
+              <span data-phone-display>0310-0012746</span>
+            </li>
+            <li>
               <i data-lucide="mail"></i>
-              <a id="contact-email-link" href="mailto:hello@example.com">hello@example.com</a>
+              <a id="contact-email-link" href="mailto:appnexa.digital@gmail.com">appnexa.digital@gmail.com</a>
             </li>
             <li>
               <i data-lucide="message-circle"></i>
-              <a id="contact-whatsapp-link" href="https://wa.me/0000000000" target="_blank" rel="noopener noreferrer">WhatsApp inquiry</a>
+              <a id="contact-whatsapp-link" data-keep-label="true" href="https://wa.me/923100012746" target="_blank" rel="noopener noreferrer">WhatsApp inquiry</a>
             </li>
           </ul>
           <div class="social-links" id="social-links" aria-label="Social links"></div>
@@ -449,27 +526,37 @@
 
         <form class="contact-form glass-card reveal" data-reveal id="contact-form" novalidate>
           <div class="form-row">
-            <label for="fullName">Full Name</label>
+            <label for="fullName">Full Name <span class="req">*</span></label>
             <input type="text" id="fullName" name="fullName" autocomplete="name" required placeholder="Your name" />
           </div>
           <div class="form-row">
-            <label for="email">Email Address</label>
+            <label for="email">Email Address <span class="req">*</span></label>
             <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@company.com" />
           </div>
-          <div class="form-row">
-            <label for="projectType">Project Type</label>
-            <select id="projectType" name="projectType" required></select>
+          <div class="form-pair">
+            <div class="form-row">
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="03xx-xxxxxxx" />
+            </div>
+            <div class="form-row">
+              <label for="projectType">Project Type <span class="req">*</span></label>
+              <select id="projectType" name="projectType" required>
+                <option value="" disabled selected>Select project type</option>
+              </select>
+            </div>
           </div>
           <div class="form-row">
             <label for="budget">Budget Range</label>
-            <select id="budget" name="budget" required></select>
+            <select id="budget" name="budget">
+              <option value="" selected>Select budget range (optional)</option>
+            </select>
           </div>
           <div class="form-row">
-            <label for="description">Project Description</label>
+            <label for="description">Project Description <span class="req">*</span></label>
             <textarea id="description" name="description" rows="5" required placeholder="Tell us about your idea, timeline, and goals…"></textarea>
           </div>
           <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
-          <button type="submit" class="btn btn--primary btn--block">Send Inquiry via Email</button>
+          <button type="submit" class="btn btn--primary btn--block" id="contact-submit">Send Inquiry</button>
         </form>
       </div>
     </section>
@@ -479,8 +566,8 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="#home">
-          <img src="assets/images/logo-nav.png" alt="" width="36" height="36" />
+        <a class="brand" href="#home" aria-label="APPNEXA home">
+          <img src="assets/images/logo.png?v=20261129b" alt="APPNEXA" width="36" height="36" class="brand__logo" />
           <span class="brand__name">APP<span>NEXA</span></span>
         </a>
         <p>Turning Ideas Into Digital Experiences.</p>
@@ -492,8 +579,7 @@
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#technologies">Technologies</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#pricing">Pricing</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
@@ -510,8 +596,9 @@
       <div>
         <h3>Contact</h3>
         <ul class="footer-links" id="footer-contact">
-          <li><a id="footer-email" href="mailto:hello@example.com">hello@example.com</a></li>
-          <li><a id="footer-whatsapp" href="https://wa.me/0000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><span data-phone-display>0310-0012746</span></li>
+          <li><a id="footer-email" href="mailto:appnexa.digital@gmail.com">appnexa.digital@gmail.com</a></li>
+          <li><a id="footer-whatsapp" data-keep-label="true" href="https://wa.me/923100012746" target="_blank" rel="noopener noreferrer">Chat With Us</a></li>
         </ul>
         <div class="social-links" id="footer-social"></div>
       </div>
@@ -523,24 +610,11 @@
     </div>
   </footer>
 
-  <!-- Portfolio modal -->
-  <div class="modal" id="portfolio-modal" hidden>
-    <div class="modal__backdrop" data-close-modal></div>
-    <div class="modal__dialog glass-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button type="button" class="modal__close" data-close-modal aria-label="Close details">
-        <i data-lucide="x"></i>
-      </button>
-      <p class="portfolio-badge">Demo Placeholder</p>
-      <h3 id="modal-title"></h3>
-      <p id="modal-desc"></p>
-      <ul id="modal-meta" class="modal-meta"></ul>
-      <p class="modal-disclaimer">This is sample content for the website template. Replace with a real project when available.</p>
-    </div>
-  </div>
-
   <!-- WhatsApp float -->
-  <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/0000000000" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-    <i data-lucide="message-circle"></i>
+  <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/923100012746" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg class="whatsapp-float__icon" viewBox="0 0 24 24" aria-hidden="true" width="24" height="24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
   </a>
 
   <!-- Back to top -->
@@ -551,9 +625,12 @@
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="js/config.js" defer></script>
-  <script src="js/main.js" defer></script>
-  <script src="js/contact.js" defer></script>
-  <script src="js/animations.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="js/config.js?v=20261129b" defer></script>
+  <!-- Optional gitignored override: copy js/emailjs.local.example.js → js/emailjs.local.js, then uncomment: -->
+  <!-- <script src="js/emailjs.local.js" defer></script> -->
+  <script src="js/main.js?v=20261129b" defer></script>
+  <script src="js/contact.js?v=20261129b" defer></script>
+  <script src="js/animations.js?v=20261129b" defer></script>
 </body>
 </html>

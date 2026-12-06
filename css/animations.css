@@ -11,19 +11,23 @@
   transform: none;
 }
 
-.hero__content > *,
-.hero__visual,
-.hero-card {
-  will-change: transform, opacity;
-}
-
 @keyframes float-soft {
   0%,
   100% {
-    transform: translate(-28px, 12px) rotate(-6deg) translateY(0);
+    transform: translate(var(--phone-x, -30px), var(--phone-y, 14px)) rotate(var(--phone-r, -6deg)) translateY(0);
   }
   50% {
-    transform: translate(-28px, 12px) rotate(-6deg) translateY(-10px);
+    transform: translate(var(--phone-x, -30px), var(--phone-y, 14px)) rotate(var(--phone-r, -6deg)) translateY(-10px);
+  }
+}
+
+@keyframes float-soft-back {
+  0%,
+  100% {
+    transform: translate(var(--phone-x, 52px), var(--phone-y, -20px)) rotate(var(--phone-r, 8deg)) translateY(0);
+  }
+  50% {
+    transform: translate(var(--phone-x, 52px), var(--phone-y, -20px)) rotate(var(--phone-r, 8deg)) translateY(-8px);
   }
 }
 
@@ -39,6 +43,10 @@
 
 .phone--front {
   animation: float-soft 6s ease-in-out infinite;
+}
+
+.phone--back {
+  animation: float-soft-back 7.5s ease-in-out infinite;
 }
 
 .hero__glow--violet {
@@ -77,8 +85,10 @@
   }
 
   .phone--front,
+  .phone--back,
   .hero__glow--violet,
-  .hero__glow--cyan {
-    animation: none;
+  .hero__glow--cyan,
+  .whatsapp-float {
+    animation: none !important;
   }
 }
